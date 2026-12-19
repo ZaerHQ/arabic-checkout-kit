@@ -1,0 +1,10 @@
+{
+  "name": "arabic-checkout-kit",
+  "version": "1.0.0",
+  "description": "A phone field, a one-time code field and a total to pay that work in Arabic and English.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  }
+}

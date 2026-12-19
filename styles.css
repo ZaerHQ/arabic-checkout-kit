@@ -1,0 +1,131 @@
+/* Change the look here. Every colour below is at least 4.5:1 as text on the card and on the page. */
+:root {
+  --page: #f7f5f1;
+  --card: #ffffff;
+  --ink: #1d1b18;
+  --muted: #5d574f;
+  --line: #ddd7cd;
+  --field-line: #7d766c;
+  --focus: #1657c4;
+  --wrong: #b3261e;
+  --wrong-fill: #fbeceb;
+  --right: #1b6b3a;
+  --right-fill: #e8f3ec;
+  --radius: 8px;
+  --body-line: 1.55;
+  --heading-line: 1.2;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", "Geeza Pro", Tahoma, sans-serif;
+}
+
+/* Arabic letters sit lower and need taller lines. They join, so they never get letter spacing. */
+:root:lang(ar) {
+  --body-line: 1.8;
+  --heading-line: 1.45;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0 auto;
+  max-width: 1080px;
+  padding: 24px 16px 48px;
+  background: var(--page);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: var(--body-line);
+}
+
+h1, h2, h3, p, dl, dd, ul { margin: 0; }
+h1, h2, h3 { line-height: var(--heading-line); text-wrap: balance; }
+h1 { font-size: clamp(30px, 6vw, 46px); font-weight: 650; max-width: 18ch; }
+h2 { font-size: 26px; font-weight: 650; }
+h3 { font-size: 17px; font-weight: 600; margin-top: 24px; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Page */
+.page-header { display: grid; gap: 16px; padding-bottom: 40px; }
+.header-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+.kit-name { font-weight: 600; }
+.lede { font-size: 18px; color: var(--muted); max-width: 60ch; }
+.example-note { color: var(--muted); max-width: 70ch; }
+.example-note strong { color: var(--ink); }
+.language-toggle { display: flex; border: 1px solid var(--field-line); border-radius: var(--radius); overflow: hidden; }
+.language-toggle button { min-height: 44px; padding: 0 16px; border: 0; background: none; cursor: pointer; }
+.language-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--card); }
+.language-toggle button:focus-visible { outline-offset: -5px; outline-color: currentColor; }
+.part { display: grid; gap: 20px; padding: 40px 0; border-top: 1px solid var(--line); }
+.part > * { min-width: 0; }
+.page-footer { display: grid; gap: 4px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+.page-footer a { color: var(--ink); }
+
+/* Samples */
+.samples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.samples-label { color: var(--muted); margin-inline-end: 4px; }
+.samples button { min-height: 44px; padding: 0 14px; border: 1px solid var(--field-line); border-radius: var(--radius); background: var(--card); cursor: pointer; }
+
+/* Before and after */
+.pair { display: grid; gap: 20px; }
+@media (min-width: 760px) { .pair { grid-template-columns: 1fr 1fr; } }
+.card { display: grid; gap: 16px; align-content: start; min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.card > form, .card > div { display: grid; gap: 16px; border-top: 1px solid var(--line); padding-top: 20px; }
+.card-note { color: var(--muted); max-width: 70ch; }
+.tag { justify-self: start; padding: 2px 10px; border-radius: 4px; font-size: 14px; font-weight: 600; }
+.tag-before { background: var(--wrong-fill); color: var(--wrong); }
+.tag-after { background: var(--right-fill); color: var(--right); }
+
+/* Fields */
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label, .code-boxes legend, .state-label { font-weight: 600; padding: 0; }
+.hint { color: var(--muted); font-size: 15px; }
+input, select { width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid var(--field-line); border-radius: var(--radius); background: var(--card); }
+input[aria-invalid="true"], select[aria-invalid="true"] { border: 2px solid var(--wrong); padding: 0 11px; }
+.error { color: var(--wrong); font-weight: 500; }
+.error:empty, .result:empty { display: none; }
+.split-field { display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: end; }
+
+/* A number reads from left to right in every language. On an Arabic page it still starts beside its label.
+   bidi-override matters for ٠٥٠ ٠٠٠ ٠٠٠٠: without it the groups between the spaces swap places, even with dir="ltr" (seen in Chrome). */
+.number-input { direction: ltr; unicode-bidi: bidi-override; font-variant-numeric: tabular-nums; }
+:root:lang(ar) .number-input { text-align: right; }
+.code-input { font-size: 22px; letter-spacing: 0.2em; }
+bdo { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.code-boxes { min-width: 0; margin: 0; padding: 0; border: 0; }
+.boxes { display: grid; grid-template-columns: repeat(6, minmax(0, 48px)); gap: 8px; margin-top: 6px; }
+.boxes input { padding: 0; text-align: center; font-size: 20px; }
+
+.pay-button { min-height: 48px; padding: 8px 20px; border: 0; border-radius: var(--radius); background: var(--ink); color: var(--card); font-weight: 600; cursor: pointer; }
+.pay-button:hover { background: #3a362f; }
+.quiet-button { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.result { padding: 10px 14px; border-radius: var(--radius); background: var(--right-fill); color: var(--right); font-weight: 500; overflow-wrap: anywhere; }
+.result.is-wrong { background: var(--wrong-fill); color: var(--wrong); }
+
+/* Total */
+.step-name { font-weight: 600; }
+.parts-list > div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; }
+.parts-list dd { text-align: end; font-variant-numeric: tabular-nums; }
+.parts-list .total-row { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--field-line); font-size: 20px; font-weight: 650; }
+#total-before-last { display: grid; gap: 12px; padding-top: 16px; border-top: 1px dashed var(--field-line); }
+
+/* Error states */
+.states { display: grid; gap: 12px; }
+.states h3 { margin-top: 4px; }
+.state-list { display: grid; gap: 16px; padding: 0; list-style: none; }
+@media (min-width: 640px) { .state-list { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .state-list { grid-template-columns: repeat(3, 1fr); } }
+.state-list li { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.state-value { display: flex; align-items: center; min-height: 48px; padding: 0 11px; border: 2px solid var(--wrong); border-radius: var(--radius); background: var(--card); }
+
+/* Test matrix */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+tbody tr:last-child > * { border-bottom: 0; }
+thead th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+tbody th { font-weight: 400; min-width: 150px; }
+td:nth-child(3) { min-width: 220px; }
+.is-right { color: var(--right); font-weight: 600; white-space: nowrap; }
+.is-broken { color: var(--wrong); font-weight: 600; white-space: nowrap; }
+.by-hand { display: grid; gap: 8px; padding-inline-start: 20px; max-width: 75ch; }

@@ -1,0 +1,46 @@
+name: Checkout problem
+description: Something in the kit, or in a checkout you use, does not work in Arabic or English.
+title: "Checkout: "
+body:
+  - type: markdown
+    attributes:
+      value: Please don't post a real phone number, a live code or payment details. Use an example like 050 000 0000.
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options:
+        - Phone number
+        - One-time code
+        - Total to pay
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Which language was the page in?
+      options:
+        - Arabic
+        - English
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you type or paste?
+      placeholder: I pasted +971 50 000 0000 into the phone field.
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what should have happened?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device, browser and keyboard
+      placeholder: Android phone, Chrome, Arabic keyboard

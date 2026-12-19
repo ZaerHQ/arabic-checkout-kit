@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arabic and English checkout kit</title>
+  <meta name="description" content="A phone field, a one-time code field and a total to pay that work in Arabic and English. Free to copy.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- The English text is in the page. Its Arabic sits beside it, in data-ar. -->
+  <header class="page-header">
+    <div class="header-row">
+      <p class="kit-name" data-ar="مجموعة صفحة الدفع بالعربية والإنجليزية">Arabic and English checkout kit</p>
+      <div class="language-toggle" role="group" aria-label="Language" data-ar-label="اللغة">
+        <button type="button" data-language="en" lang="en" aria-pressed="true">English</button>
+        <button type="button" data-language="ar" lang="ar" aria-pressed="false">العربية</button>
+      </div>
+    </div>
+    <h1 data-ar="صفحة دفع تعمل بالعربية والإنجليزية">A checkout that works in Arabic and English</h1>
+    <p class="lede" data-ar="ثلاثة أجزاء من صفحة الدفع، في كل جزء خطأ وحله. جرّبها بلوحة مفاتيحك، أو اضغط على أحد الأمثلة.">Three parts of a checkout, each with a mistake and its fix. Try them with your own keyboard, or press a sample.</p>
+    <p class="example-note"><strong data-ar="مثال.">Example.</strong> <span data-ar="المتجر والأرقام والرموز والأسعار غير حقيقية، وما تكتبه يبقى في هذه الصفحة.">The shop, numbers, codes and prices are not real, and what you type stays on this page.</span></p>
+  </header>
+
+  <main>
+    <!-- 1. Phone number -->
+    <section class="part" aria-labelledby="phone-title">
+      <h2 id="phone-title"><span data-ar="1. رقم الهاتف">1. Phone number</span></h2>
+      <div class="samples" role="group" aria-label="Samples for the phone number" data-ar-label="أمثلة لرقم الهاتف">
+        <span class="samples-label" data-ar="ضع في الحقلين:">Put in both fields:</span>
+        <button type="button" data-phone-sample="+971 50 000 0000"><bdo dir="ltr">+971 50 000 0000</bdo></button>
+        <button type="button" data-phone-sample="050 000 0000"><bdo dir="ltr">050 000 0000</bdo></button>
+        <button type="button" data-phone-sample="٠٥٠ ٠٠٠ ٠٠٠٠"><bdo dir="ltr">٠٥٠ ٠٠٠ ٠٠٠٠</bdo></button>
+        <button type="button" data-phone-sample="050 000"><bdo dir="ltr">050 000</bdo></button>
+      </div>
+      <div class="pair">
+        <article class="card">
+          <p class="tag tag-before" data-ar="قبل">Before</p>
+          <p class="card-note" data-ar="رمز الدولة مختار مسبقًا، ولصق الرقم كاملًا يكرّره.">The country code is already picked, so pasting the full number adds it twice.</p>
+          <form id="phone-before" novalidate>
+            <div class="split-field">
+              <div class="field">
+                <label for="phone-before-country" data-ar="رمز الدولة">Country code</label>
+                <select id="phone-before-country" dir="ltr">
+                  <option>+971</option>
+                  <option>+966</option>
+                  <option>+965</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="phone-before-input" data-ar="رقم الهاتف">Mobile number</label>
+                <input id="phone-before-input" type="text" autocomplete="off" aria-describedby="phone-before-error">
+              </div>
+            </div>
+            <p class="error" id="phone-before-error" role="alert"></p>
+            <button class="pay-button" type="submit" data-ar="إرسال الرمز">Send the code</button>
+            <p class="result" role="status"></p>
+          </form>
+        </article>
+
+        <article class="card">
+          <p class="tag tag-after" data-ar="بعد">After</p>
+          <p class="card-note" data-ar="حقل واحد يقبل الرقم كما يكتبه الناس، مع رمز الدولة أو بدونه.">One field takes the number as people write it, with or without the country code.</p>
+          <form id="phone-after" novalidate>
+            <div class="field">
+              <label for="phone-after-input" data-ar="رقم الهاتف">Mobile number</label>
+              <p class="hint" id="phone-after-hint"><span data-ar="مثل">Like</span> <bdo dir="ltr">050 000 0000</bdo> <span data-ar="أو">or</span> <bdo dir="ltr">+971 50 000 0000</bdo></p>
+              <input class="number-input" id="phone-after-input" name="phone" type="tel" dir="ltr" autocomplete="tel" aria-describedby="phone-after-hint phone-after-error">
+              <p class="error" id="phone-after-error" role="alert"></p>
+            </div>
+            <button class="pay-button" type="submit" data-ar="إرسال الرمز">Send the code</button>
+            <p class="result" role="status"></p>
+          </form>
+        </article>
+      </div>
+      <div class="states" data-states="phone"></div>
+    </section>
+
+    <!-- 2. One-time code -->
+    <section class="part" aria-labelledby="code-title">
+      <h2 id="code-title"><span data-ar="2. رمز التحقق">2. One-time code</span></h2>
+      <div class="samples" role="group" aria-label="Samples for the code" data-ar-label="أمثلة للرمز">
+        <span class="samples-label" data-ar="الصق في النموذجين:">Paste in both:</span>
+        <button type="button" data-code-sample="123456"><bdo dir="ltr">123456</bdo></button>
+        <button type="button" data-code-sample="١٢٣٤٥٦"><bdo dir="ltr">١٢٣٤٥٦</bdo></button>
+        <button type="button" data-code-sample="123 456"><bdo dir="ltr">123 456</bdo></button>
+        <button type="button" data-code-sample="654321"><bdo dir="ltr">654321</bdo></button>
+      </div>
+      <div class="pair">
+        <article class="card">
+          <p class="tag tag-before" data-ar="قبل">Before</p>
+          <p class="card-note" data-ar="خانة لكل رقم: لصق الرمز يملأ خانة واحدة، والأرقام ١٢٣ مرفوضة، والخانات في الصفحة العربية تبدأ من اليمين.">One box per digit: a paste fills one box, the digits ١٢٣ are refused, and on an Arabic page the boxes start from the right.</p>
+          <form id="code-before" novalidate>
+            <fieldset class="code-boxes">
+              <legend data-ar="رمز التحقق">Verification code</legend>
+              <div class="boxes"></div>
+            </fieldset>
+            <p class="error" id="code-before-error" role="alert"></p>
+            <button class="pay-button" type="submit" data-ar="تأكيد الرمز">Confirm the code</button>
+            <p class="result" role="status"></p>
+          </form>
+        </article>
+
+        <article class="card">
+          <p class="tag tag-after" data-ar="بعد">After</p>
+          <p class="card-note" data-ar="حقل واحد يقبل الرمز كاملًا، بالكتابة أو اللصق، بأرقام 123 أو ١٢٣.">One field takes the whole code, typed or pasted, in 123 or ١٢٣ digits.</p>
+          <form id="code-after" novalidate>
+            <div class="field">
+              <label for="code-after-input" data-ar="رمز التحقق">Verification code</label>
+              <p class="hint" id="code-after-hint"><span data-ar="6 أرقام في رسالة نصية. في هذا المثال:">6 digits, in a text message. In this example:</span> <bdo dir="ltr">123456</bdo></p>
+              <input class="number-input code-input" id="code-after-input" name="code" type="text" dir="ltr" inputmode="numeric" autocomplete="one-time-code" aria-describedby="code-after-hint code-after-error">
+              <p class="error" id="code-after-error" role="alert"></p>
+            </div>
+            <button class="pay-button" type="submit" data-ar="تأكيد الرمز">Confirm the code</button>
+            <button class="quiet-button" type="button" id="code-resend" data-ar="إرسال رمز جديد">Send a new code</button>
+            <p class="result" role="status"></p>
+          </form>
+        </article>
+      </div>
+      <div class="states" data-states="code"></div>
+    </section>
+
+    <!-- 3. Total to pay -->
+    <section class="part" aria-labelledby="total-title">
+      <h2 id="total-title"><span data-ar="3. المبلغ الإجمالي">3. Total to pay</span></h2>
+      <div class="pair">
+        <article class="card">
+          <p class="tag tag-before" data-ar="قبل">Before</p>
+          <p class="card-note" data-ar="التوصيل والرسوم تظهر في آخر خطوة فقط.">Delivery and fees show up only at the last step.</p>
+          <div id="total-before">
+            <p class="step-name" data-ar="السلة">Basket</p>
+            <dl class="parts-list" id="total-before-basket"></dl>
+            <button class="pay-button" type="button" id="total-before-continue" aria-expanded="false" aria-controls="total-before-last" data-ar="متابعة">Continue</button>
+            <div id="total-before-last" hidden>
+              <p class="step-name" data-ar="آخر خطوة">Last step</p>
+              <dl class="parts-list" id="total-before-parts"></dl>
+              <p class="result is-wrong" id="total-before-surprise"></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="tag tag-after" data-ar="بعد">After</p>
+          <p class="card-note" data-ar="المبلغ الكامل فوق زر الدفع، مع تفاصيله.">The full total sits above the pay button, with every part listed.</p>
+          <form id="total-after" novalidate>
+            <div class="field">
+              <label for="total-after-place" data-ar="التوصيل إلى">Deliver to</label>
+              <select id="total-after-place" aria-describedby="total-after-error">
+                <option value="" data-ar="اختر الإمارة">Choose an emirate</option>
+                <option value="dubai" data-ar="دبي" selected>Dubai</option>
+                <option value="sharjah" data-ar="الشارقة">Sharjah</option>
+                <option value="abu-dhabi" data-ar="أبوظبي">Abu Dhabi</option>
+              </select>
+              <p class="error" id="total-after-error" role="alert"></p>
+            </div>
+            <dl class="parts-list" id="total-after-parts"></dl>
+            <button class="pay-button" type="submit"></button>
+            <p class="result" role="status"></p>
+          </form>
+        </article>
+      </div>
+      <div class="states" data-states="total"></div>
+    </section>
+
+    <!-- 4. Test matrix -->
+    <section class="part" aria-labelledby="matrix-title">
+      <h2 id="matrix-title"><span data-ar="4. جدول الاختبار">4. Test matrix</span></h2>
+      <p class="card-note" data-ar="جرّب هذه في صفحة الدفع عندك، بالكتابة وباللصق. يفحص هذا الجدول الكود نفسه كلما فتحت الصفحة.">Try these in your own checkout, typed and pasted. This table checks the kit’s own code each time the page opens.</p>
+      <h3 id="matrix-phone-title" data-ar="رقم الهاتف">Phone number</h3>
+      <div class="table-scroll" role="region" tabindex="0" aria-labelledby="matrix-phone-title"><table id="matrix-phone"></table></div>
+      <h3 id="matrix-code-title" data-ar="رمز التحقق">One-time code</h3>
+      <div class="table-scroll" role="region" tabindex="0" aria-labelledby="matrix-code-title"><table id="matrix-code"></table></div>
+      <h3 data-ar="تأكّد منها بنفسك">Check by hand</h3>
+      <ul class="by-hand">
+        <li data-ar="افتح السلة: المبلغ الإجمالي مع التوصيل والرسوم ظاهر قبل زر الدفع.">Open the basket: the total, with delivery and fees, is in view before the pay button.</li>
+        <li data-ar="غيّر مكان التوصيل: يتغير المبلغ الإجمالي ومبلغ زر الدفع معًا.">Change where it is delivered: the total and the amount on the pay button change together.</li>
+        <li data-ar="لا تختر مكان التوصيل: تقول الصفحة ما ينقص، ولا تسمّي المجموع مبلغًا إجماليًا.">Leave the place empty: the page says what is missing, and does not call the sum a total.</li>
+        <li data-ar="افتح الصفحة بالعربية: علامة + على يسار الرقم، وأول رقم من الرمز في اليسار.">Open the page in Arabic: the plus is on the left of the number, and the first digit of the code is on the left.</li>
+        <li data-ar="أكمل الخطوات بلوحة المفاتيح فقط، ثم مع قارئ شاشة: كل خطأ مسموع بلغة الصفحة.">Go through it with the keyboard only, then with a screen reader: each error is read out in the page’s language.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p><span data-ar="من">Made by</span> <a href="https://zaer.ai" data-ar="زائر">Zaer</a><span data-ar="، اختبار سهولة الاستخدام بالعربية والإنجليزية.">, usability testing in Arabic and English.</span></p>
+    <p data-ar="مجاني للنسخ والتعديل، برخصة MIT.">Free to copy and change, under the MIT licence.</p>
+  </footer>
+
+  <script src="checkout-kit.js"></script>
+  <script src="matrix.js"></script>
+  <script src="messages.js"></script>
+  <script src="page.js"></script>
+</body>
+</html>
